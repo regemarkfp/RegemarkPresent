@@ -21,6 +21,7 @@ class QStackedWidget;
 class QTabWidget;
 class ShowController;
 class SongSelectBrowser;
+class UpdateChecker;
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -146,5 +147,6 @@ private:
     QWidget *m_songSelectPage = nullptr;
     QLabel *m_songSelectAdded = nullptr;
     QPushButton *m_songSelectAdd = nullptr;
+    UpdateChecker *m_updates = nullptr;
     bool m_addSongSelectToRundown = false;
 };

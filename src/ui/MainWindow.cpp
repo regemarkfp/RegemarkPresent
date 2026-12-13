@@ -15,6 +15,7 @@
 #include "ui/SlideEditor.h"
 #include "ui/SongSelectBrowser.h"
 #include "ui/TimerPanel.h"
+#include "ui/UpdateChecker.h"
 #include "ui/Theme.h"
 
 #include <QAction>
@@ -631,6 +632,10 @@ void MainWindow::buildActions()
                "Edit song: Ctrl+E\nImport: Ctrl+I\nOutputs on/off: Ctrl+O\n\n"
                "Tip: drag SongSelect downloads (.usr / .txt / ChordPro) onto the window to import them."));
     });
+    m_updates = new UpdateChecker(this);
+    help->addAction(tr("Check for updates…"), this, [this] { m_updates->check(true); });
+    QTimer::singleShot(4000, this, [this] { m_updates->check(false); });   // once a day, quietly unless there is one
+    help->addSeparator();
     help->addAction(tr("About"), this, [this] {
         QMessageBox::about(this, tr("About Regemark Present"),
             tr("Regemark Present %1\n\nNDI® is a registered trademark of Vizrt NDI AB.\n"
