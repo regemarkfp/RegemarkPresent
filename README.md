@@ -4,7 +4,7 @@
 
 Presentation software for running church services. You build songs and slides, then send them to several screens at the same time: projectors and monitors through the graphics card, NDI over the network, and SDI through Blackmagic DeckLink cards.
 
-## What it does (v0.4)
+## What it does (v0.5)
 
 **Songs**
 - Library with search (title, lyrics, author, CCLI #), looks you can apply to many songs, and a default look for new songs
@@ -39,6 +39,7 @@ Presentation software for running church services. You build songs and slides, t
 - Each screen has its own look: show or hide backgrounds and text, its own text position and style, and a band behind the text
 - Send any screen to a monitor or projector, **NDI** (with alpha) and **DeckLink SDI** (fill + key) at the same time. "Identify displays" shows you which monitor is which
 - Windows installer built by GitHub Actions
+- **Help → Check for updates…** asks GitHub for the newest release and offers to update: on Windows it downloads the installer, starts it and closes the app (your library and settings stay); on Linux it opens the download page. It also checks quietly once a day at start and only speaks up when there is a new version ("Later" skips that version until the next one) (0.5.0)
 
 ## Running a service
 
