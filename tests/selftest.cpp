@@ -12,6 +12,7 @@
 #include "render/TextRenderer.h"
 #include "show/ShowController.h"
 #include "show/ShowTimer.h"
+#include "ui/UpdateChecker.h"
 
 #include <QDir>
 #include <QGuiApplication>
@@ -415,6 +416,16 @@ static void testRender(const QString &outDir)
 
 int main(int argc, char **argv)
 {
+    // update check (0.5.0): versions and the release address
+    CHECK(UpdateChecker::isNewer("0.5.0", "0.4.1"));
+    CHECK(UpdateChecker::isNewer("0.4.10", "0.4.9"));
+    CHECK(UpdateChecker::isNewer("1.0.0", "0.99.9"));
+    CHECK(!UpdateChecker::isNewer("0.4.1", "0.4.1"));
+    CHECK(!UpdateChecker::isNewer("0.4.0", "0.4.1"));
+    CHECK(UpdateChecker::versionFromTagUrl(QUrl("https://github.com/regemarkfp/RegemarkPresent/releases/tag/v0.5.0")) == "0.5.0");
+    CHECK(UpdateChecker::versionFromTagUrl(QUrl("https://github.com/regemarkfp/RegemarkPresent/releases")).isEmpty());
+    CHECK(UpdateChecker::installerUrl("0.5.0").toString() == "https://github.com/regemarkfp/RegemarkPresent/releases/download/v0.5.0/RegemarkPresent-0.5.0-Setup.exe");
+
     QGuiApplication app(argc, argv);
     const QString out = argc > 1 ? QString::fromLocal8Bit(argv[1]) : QDir::temp().filePath("cp-selftest");
     QDir().mkpath(out);
